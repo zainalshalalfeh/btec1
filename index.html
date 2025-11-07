@@ -1,0 +1,1242 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <!-- وضع الشعار بجانب التبويب -->
+  <link rel="icon" type="image/png" href="lif (1).png" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>برنامج التعليم التقني المهني BTEC</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            /* Earthy calm palette for a school: deep olive, warm sand, soft clay */
+            --primary: #3B5A40; /* deep olive green for headings */
+            --secondary: #8DAA91; /* muted sage as secondary */
+            --accent: #C48E5F; /* warm sand/clay for CTAs */
+            --light: #FBFAF7; /* very light warm background */
+            --dark: #263238; /* deep slate for text */
+            --neutral: #707070; /* neutral gray */
+            --success: #7AA893; /* gentle green */
+            --warning: #E6C57A;
+            --danger: #D97706;
+            --gradient: linear-gradient(135deg, #3B5A40, #8DAA91);
+            --gradient-light: linear-gradient(135deg, #6B8B71, #C48E5F);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: var(--gradient);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 4px 20px rgba(93, 78, 117, 0.3);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .logo-text h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin: 0;
+        }
+        
+        .logo-text span {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 10px 16px;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        nav a:hover {
+            background-color: rgba(255, 255, 255, 0.15);
+            transform: translateY(-2px);
+        }
+        
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 0;
+            height: 3px;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+        
+        nav a:hover::after {
+            width: 100%;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: var(--gradient-light), url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 5rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            background: rgba(0, 0, 0, 0.1);
+            z-index: 1;
+        }
+        
+        .hero > .container {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero h2 {
+            font-size: 2.8rem;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+            text-shadow: 0 1px 5px rgba(0, 0, 0, 0.2);
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background-color: var(--accent);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(231, 111, 81, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cta-button:hover {
+            background-color: #D65A3E;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(231, 111, 81, 0.5);
+        }
+        
+        .cta-button:active {
+            transform: translateY(-1px);
+        }
+        
+        /* Sections */
+        section {
+            padding: 5rem 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+        
+        .section-title h2 {
+            font-size: 2.2rem;
+            color: var(--primary);
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+        
+        .section-title h2:after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 4px;
+            background: var(--accent);
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+        
+        /* Cards */
+        .card-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .card-header {
+            background: var(--gradient);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .card-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: rgba(255, 255, 255, 0.1);
+            transform: rotate(45deg);
+            transition: all 0.5s ease;
+        }
+        
+        .card:hover .card-header::before {
+            transform: rotate(45deg) translate(10%, 10%);
+        }
+        
+        .card-header i {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .card-header h3 {
+            font-size: 1.4rem;
+            margin: 0;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .card-body {
+            padding: 25px;
+            flex-grow: 1;
+        }
+        
+        .card-body ul {
+            list-style: none;
+            margin-top: 15px;
+        }
+        
+        .card-body li {
+            margin-bottom: 10px;
+            padding-right: 20px;
+            position: relative;
+        }
+        
+        .card-body li:before {
+            content: '✓';
+            position: absolute;
+            right: 0;
+            color: var(--success);
+            font-weight: bold;
+        }
+        
+        .card-footer {
+            padding: 0 25px 25px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: var(--gradient);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            text-align: center;
+            width: 100%;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background: var(--gradient-light);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(93, 78, 117, 0.3);
+        }
+        
+        /* Tabs */
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #e0e0e0;
+            justify-content: center;
+        }
+        
+        .tab {
+            padding: 15px 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+            color: var(--neutral);
+            position: relative;
+        }
+        
+        .tab.active {
+            color: var(--primary);
+            border-bottom: 3px solid var(--primary);
+        }
+        
+        .tab:hover {
+            color: var(--primary);
+        }
+        
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Specializations */
+        .specialization {
+            background-color: white;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        
+        .specialization:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+        }
+        
+        .specialization-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        .specialization-icon {
+            background: var(--gradient);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 20px;
+            font-size: 1.8rem;
+            box-shadow: 0 4px 10px rgba(93, 78, 117, 0.3);
+        }
+        
+        .specialization-title {
+            font-size: 1.6rem;
+            color: var(--primary);
+        }
+        
+        .subjects {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .subject {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            padding: 12px 15px;
+            border-radius: 8px;
+            border-right: 4px solid var(--primary);
+            transition: all 0.3s ease;
+        }
+        
+        .subject:hover {
+            background: linear-gradient(135deg, #e9ecef, #dee2e6);
+            transform: translateX(-5px);
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 4rem 0 2rem;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-column h3:after {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 3px;
+            background: var(--accent);
+            bottom: 0;
+            right: 0;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column li {
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .footer-column li i {
+            margin-left: 10px;
+            color: var(--accent);
+        }
+        
+        .footer-column a {
+            color: #e0e0e0;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-column a:hover {
+            color: white;
+            padding-right: 5px;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #444;
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        
+        /* Progress Bar */
+        .progress-container {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 4px;
+            background: transparent;
+            z-index: 1001;
+        }
+        
+        .progress-bar {
+            height: 4px;
+            background: var(--accent);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+        
+        /* Stats Section */
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            margin: 40px 0;
+        }
+        
+        .stat-item {
+            text-align: center;
+            margin: 20px;
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        
+        .stat-text {
+            font-size: 1.2rem;
+            color: var(--dark);
+        }
+        
+        /* Testimonials */
+        .testimonials {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+        
+        .testimonial {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            border-left: 4px solid var(--primary);
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+        
+        .testimonial-author {
+            font-weight: bold;
+            color: var(--primary);
+        }
+        
+        /* Floating Elements */
+        .floating-elements {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            z-index: 100;
+        }
+        
+        .floating-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--gradient);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 15px rgba(93, 78, 117, 0.4);
+            transition: all 0.3s ease;
+            margin-bottom: 15px;
+            cursor: pointer;
+        }
+        
+        .floating-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(93, 78, 117, 0.5);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            nav ul {
+                gap: 10px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav a {
+                padding: 8px 12px;
+                font-size: 0.9rem;
+            }
+            
+            .hero h2 {
+                font-size: 2.2rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+            
+            .specialization-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .specialization-icon {
+                margin-left: 0;
+                margin-bottom: 15px;
+            }
+            
+            .floating-elements {
+                bottom: 10px;
+                left: 10px;
+            }
+            
+            .floating-btn {
+                width: 50px;
+                height: 50px;
+                font-size: 1.2rem;
+            }
+            
+            .stats {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .tabs {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .tab {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Progress Bar -->
+    <div class="progress-container">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <div class="logo-text">
+                <h1>برنامج التعليم التقني المهني</h1>
+                <span>BTEC - Business Technology Education Council</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#about">عن البرنامج</a></li>
+                    <li><a href="#specializations">التخصصات</a></li>
+                    <li><a href="#advantages">المميزات</a></li>
+                    <li><a href="#pathways">المسارات</a></li>
+                    <li><a href="#certificates">الشهادات</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h2>برنامج التعليم التقني المهني BTEC</h2>
+            <p>برنامج تعليمي معتمد دوليًا يهدف إلى تزويد الطلبة بالمهارات العلمية والعملية اللازمة لدخول سوق العمل أو استكمال دراستهم الجامعية المستقبلية</p>
+            <a href="#specializations" class="cta-button">اكتشف التخصصات المتاحة</a>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section style="background-color: #f0f7ff;">
+        <div class="container">
+            <div class="stats">
+                <div class="stat-item">
+                    <div class="stat-number">12</div>
+                    <div class="stat-text">تخصصًا مهنيًا</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">70+</div>
+                    <div class="stat-text">دولة معترفة بالبرنامج</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">100%</div>
+                    <div class="stat-text">تطبيق عملي</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">3</div>
+                    <div class="stat-text">سنوات دراسة</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>عن برنامج BTEC</h2>
+            </div>
+            
+            <div class="card-container">
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-globe"></i>
+                        <h3>معتمد دوليًا</h3>
+                    </div>
+                    <div class="card-body">
+                        <p>برنامج BTEC معتمد من قبل Pearson العالمية، مما يمنح شهاداته اعترافًا دوليًا واسعًا.</p>
+                        <ul>
+                            <li>معترف به في أكثر من 70 دولة</li>
+                            <li>يؤهل للدراسة في الجامعات العالمية</li>
+                            <li>معايير جودة دولية</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-briefcase"></i>
+                        <h3>موجه لسوق العمل</h3>
+                    </div>
+                    <div class="card-body">
+                        <p>يركز البرنامج على المهارات العملية المطلوبة في سوق العمل المحلي والإقليمي والدولي.</p>
+                        <ul>
+                            <li>مشاريع عملية واقعية</li>
+                            <li>تطوير المهارات الشخصية</li>
+                            <li>تدريب عملي مكثف</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-road"></i>
+                        <h3>مسار مرن</h3>
+                    </div>
+                    <div class="card-body">
+                        <p>يوفر البرنامج مسارًا مرنًا للطلبة يمكنهم من اختيار التخصص الذي يناسب ميولهم وقدراتهم.</p>
+                        <ul>
+                            <li>12 تخصصًا متنوعًا</li>
+                            <li>إمكانية متابعة الدراسة الجامعية</li>
+                            <li>مرونة في اختيار المواد</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Specializations Section -->
+    <section id="specializations" style="background-color: #f8f9fa;">
+        <div class="container">
+            <div class="section-title">
+                <h2>التخصصات المتاحة</h2>
+            </div>
+            
+            <div class="tabs">
+                <div class="tab active" data-tab="engineering">الهندسة</div>
+                <div class="tab" data-tab="it">تكنولوجيا المعلومات</div>
+                <div class="tab" data-tab="business">الأعمال</div>
+                <div class="tab" data-tab="agriculture">الزراعة</div>
+                <div class="tab" data-tab="hospitality">الضيافة</div>
+            </div>
+            
+            <div class="tab-content active" id="engineering">
+                <div class="specialization">
+                    <div class="specialization-header">
+                        <div class="specialization-icon">
+                            <i class="fas fa-cogs"></i>
+                        </div>
+                        <h3 class="specialization-title">تخصص الهندسة</h3>
+                    </div>
+                    <p>يركز تخصص الهندسة على تطوير المهارات الأساسية في التصميم والتحليل، إضافة إلى إكساب الطالب مهارات الاتصال والتواصل والتقديم والتعبير عن الذات مما يزيد من فرص الطلبة في الحصول على الوظائف المستقبلية بناءً على المهارات المكتسبة.</p>
+                    
+                    <h4 style="margin: 20px 0 10px; color: var(--primary);">المجالات الفرعية:</h4>
+                    <div class="subjects">
+                        <div class="subject">الهندسة الميكانيكية</div>
+                        <div class="subject">الهندسة الكهربائية</div>
+                        <div class="subject">تكنولوجيا السيارات</div>
+                    </div>
+                    
+                    <h4 style="margin: 20px 0 10px; color: var(--primary);">مجالات العمل:</h4>
+                    <div class="subjects">
+                        <div class="subject">المصانع والشركات</div>
+                        <div class="subject">الالكترونيات والاتصالات</div>
+                        <div class="subject">الكهرباء والميكانيك</div>
+                        <div class="subject">الطيران وصناعة الأجهزة</div>
+                        <div class="subject">الصيانة والتدريب</div>
+                    </div>
+                    
+                    <h4 style="margin: 20px 0 10px; color: var(--primary);">المواد الدراسية الرئيسية:</h4>
+                    <div class="subjects">
+                        <div class="subject">مبادئ الهندسة</div>
+                        <div class="subject">التصميم الهندسي</div>
+                        <div class="subject">الرياضيات الهندسية</div>
+                        <div class="subject">الفيزياء التطبيقية</div>
+                        <div class="subject">الرسم الهندسي</div>
+                        <div class="subject">أنظمة التحكم</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tab-content" id="it">
+                <div class="specialization">
+                    <div class="specialization-header">
+                        <div class="specialization-icon">
+                            <i class="fas fa-laptop-code"></i>
+                        </div>
+                        <h3 class="specialization-title">تخصص تكنولوجيا المعلومات</h3>
+                    </div>
+                    <p>يتميز هذا التخصص بتقديم مشروعات واقعية وتطبيقات عملية تمكن الطلبة من التعامل مع التكنولوجيا الحديثة والمتطورة، وتطوير المهارات التقنية التي يحتاجها الطلبة في مجال البرمجيات، وتحليل البيانات، وتطوير التطبيقات، وأساسيات الشبكات وغيرها من المعارف المتطورة.</p>
+                    
+                    <h4 style="margin: 20px 0 10px; color: var(--primary);">مجالات العمل:</h4>
+                    <div class="subjects">
+                        <div class="subject">تقنيات الحاسوب</div>
+                        <div class="subject">هندسة البرمجيات</div>
+                        <div class="subject">تحليل البيانات</div>
+                        <div class="subject">هندسة الشبكات</div>
+                        <div class="subject">الأمن السيبراني</div>
+                    </div>
+                    
+                    <h4 style="margin: 20px 0 10px; color: var(--primary);">المواد الدراسية الرئيسية:</h4>
+                    <div class="subjects">
+                        <div class="subject">أساسيات البرمجة</div>
+                        <div class="subject">تطوير الويب</div>
+                        <div class="subject">قواعد البيانات</div>
+                        <div class="subject">أمن المعلومات</div>
+                        <div class="subject">شبكات الحاسوب</div>
+                        <div class="subject">تحليل البيانات</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tab-content" id="business">
+                <div class="specialization">
+                    <div class="specialization-header">
+                        <div class="specialization-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3 class="specialization-title">تخصص الأعمال</h3>
+                    </div>
+                    <p>تم بناء مهارات تخصص الأعمال لتناسب عالم الأعمال الحديث والمبتكر وتطورات التكنولوجيا المتلاحقة بما يتناسب مع بيئات العمل المعاصرة ومنها طرق إدارة المشاريع والتخطيط التجاري ودراسة الجدوى وأساليب التسويق المتعددة وريادة الأعمال وأساليب التمويل.</p>
+                    
+                    <h4 style="margin: 20px 0 10px; color: var(--primary);">مجالات العمل:</h4>
+                    <div class="subjects">
+                        <div class="subject">قطاعات المال والأعمال</div>
+                        <div class="subject">التسويق والتمويل</div>
+                        <div class="subject">المحاسبة والموارد البشرية</div>
+                        <div class="subject">المشاريع وإدارة الفعاليات</div>
+                    </div>
+                    
+                    <h4 style="margin: 20px 0 10px; color: var(--primary);">المواد الدراسية الرئيسية:</h4>
+                    <div class="subjects">
+                        <div class="subject">مبادئ الإدارة</div>
+                        <div class="subject">المحاسبة المالية</div>
+                        <div class="subject">التسويق الرقمي</div>
+                        <div class="subject">ريادة الأعمال</div>
+                        <div class="subject">إدارة الموارد البشرية</div>
+                        <div class="subject">الاقتصاد</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tab-content" id="agriculture">
+                <div class="specialization">
+                    <div class="specialization-header">
+                        <div class="specialization-icon">
+                            <i class="fas fa-tractor"></i>
+                        </div>
+                        <h3 class="specialization-title">تخصص الزراعة</h3>
+                    </div>
+                    <p>يركز على إعداد الطالب في قطاع الزراعة من خلال توفير وتطوير مهارات عملية ونظرية. حيث يدرس الطالب مجموعة متنوعة من الوحدات الدراسية تهدف لتزويد الطالب بالمعرفة حول بيولوجيا الحيوان والنبات، تحسين جودة الإنتاج، إجراء مجموعة متنوعة من أعمال الصيانة الزراعية.</p>
+                    
+                    <h4 style="margin: 20px 0 10px; color: var(--primary);">مجالات العمل:</h4>
+                    <div class="subjects">
+                        <div class="subject">مجالات الزراعة المختلفة</div>
+                        <div class="subject">الإنتاج الحيواني</div>
+                        <div class="subject">إنتاج المحاصيل</div>
+                        <div class="subject">إدارة الأعمال الريفية</div>
+                    </div>
+                    
+                    <h4 style="margin: 20px 0 10px; color: var(--primary);">المواد الدراسية الرئيسية:</h4>
+                    <div class="subjects">
+                        <div class="subject">أساسيات الزراعة</div>
+                        <div class="subject">الإنتاج النباتي</div>
+                        <div class="subject">الإنتاج الحيواني</div>
+                        <div class="subject">تقنيات الري</div>
+                        <div class="subject">علم التربة</div>
+                        <div class="subject">وقاية النبات</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tab-content" id="hospitality">
+                <div class="specialization">
+                    <div class="specialization-header">
+                        <div class="specialization-icon">
+                            <i class="fas fa-concierge-bell"></i>
+                        </div>
+                        <h3 class="specialization-title">تخصص الضيافة</h3>
+                    </div>
+                    <p>يسهم هذا التخصص في إكساب الطلبة مهارات متعددة مثل مهارة الاتصال والتواصل الفعال مع العملاء والتركيز على تقديم خدمات الضيافة بشكل احترافي، وإتقان مهارات التواصل وحل المشكلات والتعامل مع المواقف، بالإضافة إلى التدريب على إعداد الأطعمة والمشروبات.</p>
+                    
+                    <h4 style="margin: 20px 0 10px; color: var(--primary);">مجالات العمل:</h4>
+                    <div class="subjects">
+                        <div class="subject">الخدمات الفندقية والسياحية</div>
+                        <div class="subject">إدارة فنون الطهي</div>
+                        <div class="subject">الأغذية والمشروبات</div>
+                        <div class="subject">العمل في المستشفيات (التغذية)</div>
+                        <div class="subject">المطارات والمتنزهات السياحية</div>
+                    </div>
+                    
+                    <h4 style="margin: 20px 0 10px; color: var(--primary);">المواد الدراسية الرئيسية:</h4>
+                    <div class="subjects">
+                        <div class="subject">إدارة الضيافة</div>
+                        <div class="subject">فنون الطهي</div>
+                        <div class="subject">خدمة العملاء</div>
+                        <div class="subject">الصحة والسلامة</div>
+                        <div class="subject">إدارة الأغذية والمشروبات</div>
+                        <div class="subject">التسويق السياحي</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Advantages Section -->
+    <section id="advantages">
+        <div class="container">
+            <div class="section-title">
+                <h2>مميزات برنامج BTEC</h2>
+            </div>
+            
+            <div class="card-container">
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-gem"></i>
+                        <h3>مرونة اختيار التخصصات</h3>
+                    </div>
+                    <div class="card-body">
+                        <p>تم اختيار تخصصات تقنية وموثقة من برنامج BTEC الدولي مما يتناسب مع متطلبات العرض والطلب للعالم المستقبلي الذي يتوافق مع الأسواق المحلية والإقليمية والدولية.</p>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-hands-helping"></i>
+                        <h3>تعلم عملي مؤهل لسوق العمل</h3>
+                    </div>
+                    <div class="card-body">
+                        <p>يركز برنامج BTEC على المشاريع والتطبيقات الواقعية، يمكن الطلبة من اكتساب المهارات العلمية والعملية والشخصية القابلة للتطبيق المباشر في سوق العمل.</p>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-user-graduate"></i>
+                        <h3>صقل المهارات الشخصية</h3>
+                    </div>
+                    <div class="card-body">
+                        <p>يسهم برنامج BTEC في تنمية وتطوير قدرات الطلبة في مجالات التفكير الناقد، ومهارات الاتصال والتواصل ومهارة حل المشكلات والعمل الجماعي.</p>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-award"></i>
+                        <h3>اعتماد دولي للشهادات</h3>
+                    </div>
+                    <div class="card-body">
+                        <p>يتمتع برنامج BTEC باعتراف دولي، مما يتيح للطلبة فرص قبول في عدد كبير من الجامعات والكليات التقنية المهنية حول العالم.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pathways Section -->
+    <section id="pathways" style="background-color: #f0f7ff;">
+        <div class="container">
+            <div class="section-title">
+                <h2>المسارات الدراسية</h2>
+            </div>
+            
+            <div class="card-container">
+                <div class="card">
+                    <div class="card-header" style="background: var(--gradient);">
+                        <i class="fas fa-user-tie"></i>
+                        <h3>المسار الأكاديمي</h3>
+                    </div>
+                    <div class="card-body">
+                        <ul>
+                            <li>مسار شامل لا يصنف الطالب إلى علمي وأدبي</li>
+                            <li>الدراسة على مدار 3 سنوات</li>
+                            <li>يختار الطالب مواد حسب ميوله وقدراته</li>
+                            <li>التقدم لامتحان التوجيهي على مدار عامين (الحادي عشر والثاني عشر)</li>
+                            <li>الدراسة تعتمد على حقول دراسية حسب رغبة الطالب في اختيار التخصص الجامعي المستقبلي</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header" style="background: var(--gradient);">
+                        <i class="fas fa-tools"></i>
+                        <h3>مسار التعليم التقني المهني BTEC</h3>
+                    </div>
+                    <div class="card-body">
+                        <ul>
+                            <li>يختار الطالب تخصص معين في الصف العاشر</li>
+                            <li>يكمل الطالب التخصص الذي بدأ بدراسته منذ الصف العاشر وحتى الثاني عشر</li>
+                            <li>يتقدم الطالب لامتحان وزاري في مواد الثقافة العامة المشتركة بعد إنهاء متطلبات البرنامج</li>
+                            <li>يحصل الطالب على شهادة مدرسية وشهادة معتمدة من Pearson وشهادة مزاولة مهنة</li>
+                            <li>إمكانية إكمال الدراسة الجامعية وفق أسس القبول الجامعي</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certificates Section -->
+    <section id="certificates">
+        <div class="container">
+            <div class="section-title">
+                <h2>الشهادات الممنوحة</h2>
+            </div>
+            
+            <div class="card-container">
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-school"></i>
+                        <h3>شهادة مدرسية</h3>
+                    </div>
+                    <div class="card-body">
+                        <p>شهادة تصدرها وزارة التربية والتعليم الأردنية بعد إتمام متطلبات البرنامج بنجاح.</p>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-certificate"></i>
+                        <h3>شهادة Pearson العالمية</h3>
+                    </div>
+                    <div class="card-body">
+                        <p>شهادة معتمدة من شركة Pearson العالمية تؤهل الطالب لدخول سوق العمل مباشرة أو متابعة الدراسة الجامعية.</p>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-id-card"></i>
+                        <h3>شهادة مزاولة مهنة</h3>
+                    </div>
+                    <div class="card-body">
+                        <p>شهادة تمكن الطالب من مزاولة المهنة التي تدرب عليها بعد تسكين مؤهله في الإطار الوطني للمؤهلات.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="margin-top: 40px; text-align: center;">
+                <h3 style="color: var(--primary); margin-bottom: 20px;">نظام درجات التقييم في البرنامج</h3>
+                <div style="display: flex; justify-content: center; gap: 30px; flex-wrap: wrap;">
+                    <div style="text-align: center;">
+                        <div style="background: var(--success); color: white; width: 80px; height: 80px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 15px; font-weight: bold; font-size: 1.2rem;">P</div>
+                        <h4>ناجح</h4>
+                        <p>Pass</p>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="background: var(--warning); color: white; width: 80px; height: 80px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 15px; font-weight: bold; font-size: 1.2rem;">M</div>
+                        <h4>متفوق</h4>
+                        <p>Merit</p>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="background: var(--primary); color: white; width: 80px; height: 80px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 15px; font-weight: bold; font-size: 1.2rem;">D</div>
+                        <h4>متميز</h4>
+                        <p>Distinction</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section style="background-color: #f0f7ff;">
+        <div class="container">
+            <div class="section-title">
+                <h2>آراء الخريجين</h2>
+            </div>
+            
+            <div class="testimonials">
+                <div class="testimonial">
+                    <div class="testimonial-text">
+                        "برنامج BTEC منحني المهارات العملية التي ساعدتني في الحصول على وظيفة مباشرة بعد التخرج. التركيز على المشاريع العملية كان مفيدًا جدًا."
+                    </div>
+                    <div class="testimonial-author">- أحمد، خريج تخصص الهندسة</div>
+                </div>
+                
+                <div class="testimonial">
+                    <div class="testimonial-text">
+                        "شهادة BTEC ساعدتني في الحصول على قبول في جامعة مرموقة في المملكة المتحدة. البرنامج معترف به عالميًا."
+                    </div>
+                    <div class="testimonial-author">- سارة، خريجة تكنولوجيا المعلومات</div>
+                </div>
+                
+                <div class="testimonial">
+                    <div class="testimonial-text">
+                        "التدريب العملي المكثف في تخصص الضيافة أعطاني الثقة للبدء بمشروعي الخاص. أنصح الجميع بهذا البرنامج."
+                    </div>
+                    <div class="testimonial-author">- محمد، خريج تخصص الضيافة</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Floating Elements -->
+    <div class="floating-elements">
+        <div class="floating-btn" id="contactBtn">
+            <i class="fas fa-comment"></i>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>عن البرنامج</h3>
+                    <p>برنامج التعليم التقني المهني BTEC هو برنامج تعليمي معتمد دوليًا يهدف إلى تزويد الطلبة بالمهارات العلمية والعملية اللازمة لدخول سوق العمل أو استكمال دراستهم الجامعية المستقبلية.</p>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>روابط سريعة</h3>
+                    <ul>
+                        <li><i class="fas fa-chevron-left"></i><a href="#about">عن البرنامج</a></li>
+                        <li><i class="fas fa-chevron-left"></i><a href="#specializations">التخصصات</a></li>
+                        <li><i class="fas fa-chevron-left"></i><a href="#advantages">المميزات</a></li>
+                        <li><i class="fas fa-chevron-left"></i><a href="#pathways">المسارات</a></li>
+                        <li><i class="fas fa-chevron-left"></i><a href="#certificates">الشهادات</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>التخصصات المتاحة</h3>
+                    <ul>
+                        <li><i class="fas fa-chevron-left"></i><a href="#">الهندسة</a></li>
+                        <li><i class="fas fa-chevron-left"></i><a href="#">تكنولوجيا المعلومات</a></li>
+                        <li><i class="fas fa-chevron-left"></i><a href="#">الأعمال</a></li>
+                        <li><i class="fas fa-chevron-left"></i><a href="#">الزراعة</a></li>
+                        <li><i class="fas fa-chevron-left"></i><a href="#">الضيافة</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>معلومات الاتصال</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> الأردن - عمان</li>
+                        <li><i class="fas fa-phone"></i> 1234 567 06</li>
+                        <li><i class="fas fa-envelope"></i> info@btec.jo</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>جميع الحقوق محفوظة © زين الشلالفة</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Tab functionality
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                // Remove active class from all tabs and contents
+                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                
+                // Add active class to clicked tab and corresponding content
+                tab.classList.add('active');
+                document.getElementById(tab.dataset.tab).classList.add('active');
+            });
+        });
+        
+        // Contact button functionality
+        document.getElementById('contactBtn').addEventListener('click', () => {
+            alert('للاتصال بنا: هاتف: 1234 567 06 - بريد إلكتروني: info@btec.jo');
+        });
+        
+        // Progress bar functionality
+        window.addEventListener('scroll', () => {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById('progressBar').style.width = scrolled + '%';
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
